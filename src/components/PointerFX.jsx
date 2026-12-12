@@ -12,7 +12,14 @@ const subscribe = (onChange) => {
 };
 
 const PIXEL = 4;
-const BUBBLE = ['.##.', '#o.#', '#..#', '.##.'];
+// # outline, f water inside, o shine
+const BUBBLES = [
+  ['..##..', '.#of#.', '#offf#', '#ffff#', '.#ff#.', '..##..'],
+  ['..####..', '.#ffff#.', '#foofff#', '#foffff#', '#ffffff#', '#ffffff#', '.#ffff#.', '..####..'],
+];
+const POP = ['..#..', '.....', '#...#', '.....', '..#..'];
+const TRAIL_STEP = 16; // px of travel per bubble
+const MAX_PARTICLES = 140;
 const STAR = ['..#..', '.###.', '#####', '.###.', '..#..'];
 const STAR_COLORS = ['#f7bf43', '#f78b24', '#8590d3', '#1c2059'];
 
@@ -20,13 +27,13 @@ function stamp(ctx, shape, x, y, size, color) {
   shape.forEach((row, j) => {
     for (let i = 0; i < row.length; i += 1) {
       if (row[i] === '.') continue;
-      ctx.fillStyle = row[i] === 'o' ? '#fefefe' : color;
+      ctx.fillStyle = row[i] === 'o' ? '#fefefe' : row[i] === 'f' ? 'rgba(201, 211, 247, 0.65)' : color;
       ctx.fillRect(Math.round(x + (i - row.length / 2) * size), Math.round(y + (j - shape.length / 2) * size), size, size);
     }
   });
 }
 
-/** Bubble trail, star bursts on click, and four corner brackets that lock onto whatever is clickable. */
+/** Bubble trail that rises and pops, star bursts on click, and four corner brackets that lock onto whatever is clickable. */
 const Effects = () => {
   const canvasRef = useRef(null);
   const lockRef = useRef(null);
@@ -53,12 +60,14 @@ const Effects = () => {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       particles = particles.filter((p) => p.life > 0);
       particles.forEach((p) => {
-        p.x += p.vx;
+        p.x += p.vx + (p.sway ? Math.sin(p.life / 7) * p.sway : 0);
         p.y += p.vy;
         p.vy += p.gravity;
         p.life -= 1;
-        ctx.globalAlpha = Math.min(1, p.life / 14);
-        stamp(ctx, p.shape, Math.round(p.x / 2) * 2, Math.round(p.y / 2) * 2, p.size, p.color);
+        // a bubble bursts just before it goes
+        const popping = p.pops && p.life < 7;
+        ctx.globalAlpha = Math.min(1, p.life / 8);
+        stamp(ctx, popping ? POP : p.shape, Math.round(p.x / 2) * 2, Math.round(p.y / 2) * 2, p.size, p.color);
       });
       ctx.globalAlpha = 1;
       frame = particles.length ? requestAnimationFrame(tick) : 0;
@@ -79,21 +88,35 @@ const Effects = () => {
       lock.dataset.on = 'true';
     };
 
+    const bubble = (x, y) => {
+      const big = Math.random() > 0.55;
+      particles.push({
+        x: x + 12 + (Math.random() - 0.5) * 14,
+        y: y + 20 + (Math.random() - 0.5) * 10,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: -0.7 - Math.random() * 0.9,
+        sway: 0.25 + Math.random() * 0.35,
+        gravity: -0.004,
+        life: 46 + Math.round(Math.random() * 24),
+        shape: BUBBLES[big ? 1 : 0],
+        size: Math.random() > 0.7 ? 3 : 2,
+        color: '#4c55a8',
+        pops: true,
+      });
+    };
+
+    // one bubble per stretch of travel, so a fast flick still leaves an unbroken trail
     const move = (event) => {
       const { clientX: x, clientY: y } = event;
-      if (last && Math.hypot(x - last.x, y - last.y) < 34) return;
+      if (!last) last = { x, y };
+      const distance = Math.hypot(x - last.x, y - last.y);
+      if (distance < TRAIL_STEP) return;
+      const count = Math.min(8, Math.floor(distance / TRAIL_STEP));
+      for (let i = 1; i <= count; i += 1) {
+        bubble(last.x + ((x - last.x) * i) / count, last.y + ((y - last.y) * i) / count);
+      }
+      particles = particles.slice(-MAX_PARTICLES);
       last = { x, y };
-      particles.push({
-        x: x + 14 + Math.random() * 6,
-        y: y + 22,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: -0.5 - Math.random() * 0.4,
-        gravity: 0,
-        life: 34,
-        shape: BUBBLE,
-        size: Math.random() > 0.6 ? 3 : 2,
-        color: '#5f6cc0',
-      });
       run();
     };
 
