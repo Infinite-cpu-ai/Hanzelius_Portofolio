@@ -1,184 +1,271 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
 :root {
-  /* Twilight / Sunset Clouds Theme (Awan Senja) */
-  --bg-primary: #191426; /* Deep twilight navy/purple */
-  --bg-secondary: #251D3A; 
-  --bg-surface: rgba(43, 33, 67, 0.6); 
-  --bg-hover: rgba(62, 49, 93, 0.8);
-  
-  --text-primary: #FFEAE5; /* Warm off-white */
-  --text-secondary: #D2C1E0; /* Muted lavender */
-  --text-muted: #9E8DB1;
-  
-  --accent-color: #FF7E67; /* Sunset coral/orange */
-  --accent-hover: #FF9A85;
-  --accent-glow: rgba(255, 126, 103, 0.4);
-  
-  --border-color: rgba(255, 255, 255, 0.08);
-  --border-radius: 16px;
-  --transition-fast: 0.2s ease;
-  --transition-normal: 0.3s ease;
-  
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  --navy: #1c2059;
+  --navy-soft: #454b85;
+  --peri: #8590d3;
+  --sky: #94abf4;
+  --sky-light: #bfccf7;
+  --mist: #f1eff9;
+  --white: #fefeff;
+  --gold: #f7bf43;
+  --gold-light: #fde18b;
+  --orange: #f78b24;
+  --blush: #f6c7b2;
+  --deep: #282b70;
 
-  color-scheme: dark;
-  color: var(--text-primary);
-  background-color: var(--bg-primary);
+  /* one pixel of the interface */
+  --px: 4px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  font-family: 'Nunito Variable', ui-rounded, 'Arial Rounded MT Bold', sans-serif;
+  font-size: 100%;
+  line-height: 1.65;
+  color: var(--navy);
+  background: var(--mist);
+  color-scheme: light;
+  accent-color: var(--navy);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scrollbar-color: var(--peri) var(--mist);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  cursor: none; /* Hide default cursor to use CustomCursor */
 }
 
 body {
-  margin: 0;
   min-height: 100vh;
-  overflow-x: hidden;
-  background-color: var(--bg-primary);
+  overflow-x: clip;
 }
 
-/* Animated Cloudy Background Effect */
-@keyframes cloudMove1 {
-  0% { transform: translate(0, 0) scale(1); opacity: 0.6; }
-  33% { transform: translate(5%, -5%) scale(1.1); opacity: 0.8; }
-  66% { transform: translate(-2%, 8%) scale(0.9); opacity: 0.5; }
-  100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+::selection {
+  background: var(--gold);
+  color: var(--navy);
 }
 
-@keyframes cloudMove2 {
-  0% { transform: translate(0, 0) scale(1); opacity: 0.5; }
-  33% { transform: translate(-5%, 8%) scale(1.15); opacity: 0.7; }
-  66% { transform: translate(5%, -2%) scale(0.95); opacity: 0.4; }
-  100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
-body::before, body::after {
-  content: '';
-  position: fixed;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  pointer-events: none;
-  z-index: -1;
-  background-repeat: no-repeat;
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
 }
 
-body::before {
-  background: radial-gradient(circle at 35% 40%, rgba(255, 126, 103, 0.1), transparent 30%),
-              radial-gradient(circle at 65% 60%, rgba(138, 98, 222, 0.1), transparent 30%);
-  animation: cloudMove1 25s ease-in-out infinite;
+h2 {
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
 }
 
-body::after {
-  background: radial-gradient(circle at 75% 20%, rgba(255, 160, 122, 0.08), transparent 25%),
-              radial-gradient(circle at 25% 80%, rgba(100, 70, 200, 0.08), transparent 25%);
-  animation: cloudMove2 30s ease-in-out infinite reverse;
-}
-
-/* Ensure links and buttons don't show default cursor */
-a, button, input, textarea {
-  cursor: none;
-}
-
-a {
-  color: var(--accent-color);
-  text-decoration: none;
-  transition: color var(--transition-fast);
-}
-
-a:hover {
-  color: var(--accent-hover);
-}
-
-h1, h2, h3, h4, h5, h6 {
-  color: var(--text-primary);
-  font-weight: 600;
-  line-height: 1.2;
+h3 {
+  font-size: 1.25rem;
 }
 
 p {
-  color: var(--text-secondary);
+  max-width: 68ch;
+  text-wrap: pretty;
 }
 
-/* Base styles for the layout */
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 7px;
+}
+
 #root {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
 
+/* The sky: flat bands, the way the pitch deck paints it. */
 main {
   flex: 1;
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem;
-  padding-top: 100px; /* Space for fixed navbar */
+  padding: 128px max(1.25rem, (100% - 1120px) / 2) 5rem;
+  background: linear-gradient(
+    180deg,
+    var(--sky) 0 150px,
+    #9fb4f5 150px 222px,
+    #aabdf6 222px 294px,
+    #b5c5f7 294px 366px,
+    var(--sky-light) 366px 438px,
+    #ccd6f8 438px 510px,
+    #d9dff9 510px 582px,
+    #e5e8f9 582px 654px,
+    var(--mist) 654px
+  );
 }
 
-/* Reusable utilities */
-.container {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
+/* Pixel box: 4px navy edges with the corner pixel cut out, and a block of shade below. */
+.panel {
+  position: relative;
+  margin: var(--px);
+  background: var(--white);
+  box-shadow:
+    0 calc(-1 * var(--px)) 0 var(--navy),
+    0 var(--px) 0 var(--navy),
+    calc(-1 * var(--px)) 0 0 var(--navy),
+    var(--px) 0 0 var(--navy),
+    0 calc(3 * var(--px)) 0 rgb(28 32 89 / 0.18);
 }
 
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  background-color: var(--accent-color);
-  color: #191426; /* Dark text for contrast on accent */
-  padding: 0.75rem 1.5rem;
-  border-radius: 12px;
-  font-weight: 600;
-  border: none;
-  transition: all var(--transition-fast);
-  box-shadow: 0 4px 14px var(--accent-glow);
+  gap: 0.6rem;
+  min-height: 48px;
+  margin: var(--px);
+  padding: 0.6rem 1.4rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--navy);
+  background: var(--gold);
+  box-shadow:
+    0 calc(-1 * var(--px)) 0 var(--navy),
+    0 var(--px) 0 var(--navy),
+    calc(-1 * var(--px)) 0 0 var(--navy),
+    var(--px) 0 0 var(--navy),
+    inset 0 var(--px) 0 var(--gold-light),
+    inset 0 calc(-1 * var(--px)) 0 var(--orange),
+    0 calc(3 * var(--px)) 0 rgb(28 32 89 / 0.25);
+  transition: transform 0.16s var(--ease);
 }
 
 .button:hover {
-  background-color: var(--accent-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px var(--accent-glow);
+  transform: translateY(calc(-1 * var(--px)));
 }
 
-.button.outline {
-  background-color: transparent;
-  border: 1px solid var(--accent-color);
-  color: var(--accent-color);
-  box-shadow: none;
+.button:active {
+  transform: translateY(var(--px));
 }
 
-.button.outline:hover {
-  background-color: rgba(255, 126, 103, 0.1);
-  box-shadow: 0 4px 14px var(--accent-glow);
+.button.light {
+  background: var(--white);
+  box-shadow:
+    0 calc(-1 * var(--px)) 0 var(--navy),
+    0 var(--px) 0 var(--navy),
+    calc(-1 * var(--px)) 0 0 var(--navy),
+    var(--px) 0 0 var(--navy),
+    inset 0 calc(-1 * var(--px)) 0 var(--sky-light),
+    0 calc(3 * var(--px)) 0 rgb(28 32 89 / 0.25);
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
+.chip {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  background: var(--mist);
+  box-shadow:
+    0 -2px 0 var(--peri),
+    0 2px 0 var(--peri),
+    -2px 0 0 var(--peri),
+    2px 0 0 var(--peri);
 }
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
-::-webkit-scrollbar-thumb {
-  background: var(--bg-hover);
-  border-radius: 5px;
+
+/* A dark ribbon that titles a section, as on the pitch deck. */
+.ribbon {
+  display: inline-block;
+  margin: var(--px) var(--px) 2rem;
+  padding: 0.35rem 1.5rem 0.45rem;
+  color: var(--white);
+  background: var(--navy);
+  box-shadow:
+    0 calc(-1 * var(--px)) 0 var(--navy),
+    0 var(--px) 0 var(--navy),
+    calc(-1 * var(--px)) 0 0 var(--navy),
+    var(--px) 0 0 var(--navy),
+    0 calc(3 * var(--px)) 0 var(--peri);
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-color);
+
+.lead {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.pageHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+
+.pageHead h1 {
+  margin-bottom: 1rem;
+}
+
+.pageHead > div:first-child {
+  flex: 1 1 380px;
+}
+
+@media (max-width: 640px) {
+  main {
+    padding-top: 108px;
+  }
+}
+
+/* Pixel cursor, mouse and trackpad only. */
+@media (pointer: fine) {
+  html,
+  body {
+    cursor: url('/cursor/arrow.svg') 0 0, auto;
+  }
+
+  a,
+  button:not(:disabled),
+  [data-lock] {
+    cursor: url('/cursor/point.svg') 0 0, pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,0 +1,78 @@
+.canvas {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+.lock {
+  position: fixed;
+  z-index: 99;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 0.18s var(--ease),
+    width 0.18s var(--ease),
+    height 0.18s var(--ease),
+    opacity 0.12s;
+}
+
+.lock[data-on='true'] {
+  opacity: 1;
+}
+
+/* Each corner is a gold L with a navy rim so it reads on any background. */
+.lock i {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--gold);
+  clip-path: polygon(0 0, 100% 0, 100% 6px, 6px 6px, 6px 100%, 0 100%);
+  animation: breatheCorner 0.9s steps(2) infinite alternate;
+}
+
+.lock i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--navy);
+  clip-path: polygon(0 0, 100% 0, 100% 2px, 2px 2px, 2px 100%, 0 100%);
+}
+
+.lock i:nth-child(1) {
+  top: 0;
+  left: 0;
+  --turn: 0deg;
+}
+
+.lock i:nth-child(2) {
+  top: 0;
+  right: 0;
+  --turn: 90deg;
+}
+
+.lock i:nth-child(3) {
+  right: 0;
+  bottom: 0;
+  --turn: 180deg;
+}
+
+.lock i:nth-child(4) {
+  bottom: 0;
+  left: 0;
+  --turn: 270deg;
+}
+
+.lock i {
+  transform: rotate(var(--turn));
+}
+
+@keyframes breatheCorner {
+  to {
+    transform: rotate(var(--turn)) translate(-3px, -3px);
+  }
+}

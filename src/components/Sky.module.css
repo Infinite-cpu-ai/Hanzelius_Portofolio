@@ -1,0 +1,55 @@
+.sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 560px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  left: 0;
+  opacity: 0.85;
+  animation: drift linear infinite;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-320px);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+.wipe {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  pointer-events: none;
+  background: var(--white);
+  transform: translateX(calc(100% + 320px));
+  animation: sweep 0.45s cubic-bezier(0.55, 0, 0.3, 1);
+}
+
+.puff {
+  position: absolute;
+  left: -150px;
+  width: 300px;
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud {
+    left: var(--rest);
+  }
+
+  .wipe {
+    display: none;
+  }
+}

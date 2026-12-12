@@ -1,93 +1,103 @@
-import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, Copy, Mail, MapPin, Phone } from 'lucide-react';
 import { FaGithub as Github, FaLinkedin as Linkedin } from 'react-icons/fa';
-import PageWrapper from '../components/PageWrapper';
+import PixelArt from '../brand/PixelArt';
+import { iceFloe } from '../brand/scenery';
+import { contact } from '../data/content';
+import Mascot from '../components/Mascot';
 import styles from './Contact.module.css';
 
+const floe = iceFloe(96, 20);
+
+// pose = what Sealius does while this row is pointed at or focused
+const ROWS = [
+  { label: 'WhatsApp', value: contact.phone, href: contact.whatsapp, Icon: Phone, pose: 'wave' },
+  { label: 'GitHub', value: 'Infinite-cpu-ai', href: contact.github, Icon: Github, pose: 'game' },
+  { label: 'LinkedIn', value: 'Hanzelius', href: contact.linkedin, Icon: Linkedin, pose: 'proud' },
+];
+
 const Contact = () => {
+  const [pose, setPose] = useState('idle');
+  const [copy, setCopy] = useState('ready');
+  const emailRef = useRef(null);
+  const timer = useRef(0);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const copyEmail = async () => {
+    clearTimeout(timer.current);
+    try {
+      await navigator.clipboard.writeText(contact.email);
+      setCopy('done');
+    } catch {
+      // No clipboard access: select the address so it can be copied by hand.
+      window.getSelection().selectAllChildren(emailRef.current);
+      setCopy('manual');
+    }
+    timer.current = setTimeout(() => setCopy('ready'), 2400);
+  };
+
+  const reacts = (next) => ({
+    onPointerEnter: () => setPose(next),
+    onPointerLeave: () => setPose('idle'),
+    onFocus: () => setPose(next),
+    onBlur: () => setPose('idle'),
+  });
+
   return (
-    <PageWrapper className={styles.contact}>
-      <motion.div 
-        className={styles.header}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-      >
+    <div className={styles.layout}>
+      <section>
         <h1>Get in Touch</h1>
-        <p>I'm always open to discussing new projects, creative ideas or opportunities to be part of your visions.</p>
-      </motion.div>
+        <p className="lead">
+          I'm always open to discussing new projects, creative ideas or opportunities to be part of your visions.
+        </p>
 
-      <div className={styles.content}>
-        <motion.div 
-          className={styles.info}
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.2 }}
-        >
-          <div className={styles.infoItem}>
-            <div className={styles.iconWrapper}>
-              <Mail size={24} />
-            </div>
-            <div>
-              <h3>Email</h3>
-              <a href="mailto:kwanhanzelius@gmail.com">kwanhanzelius@gmail.com</a>
-            </div>
-          </div>
-          
-          <div className={styles.infoItem}>
-            <div className={styles.iconWrapper}>
-              <Phone size={24} />
-            </div>
-            <div>
-              <h3>Phone</h3>
-              <a href="tel:+6285336348531">+62 853 3634 8531</a>
-            </div>
-          </div>
-          
-          <div className={styles.infoItem}>
-            <div className={styles.iconWrapper}>
-              <MapPin size={24} />
-            </div>
-            <div>
-              <h3>Location</h3>
-              <p>Surabaya, Jawa Timur</p>
-            </div>
-          </div>
+        <ul className={styles.list}>
+          <li className={`panel ${styles.row}`} {...reacts('mail')}>
+            <span className={styles.icon}>
+              <Mail />
+            </span>
+            <span className={styles.text}>
+              <strong>Email</strong>
+              <a ref={emailRef} href={`mailto:${contact.email}`}>
+                {contact.email.split('@')[0]}
+                <wbr />@{contact.email.split('@')[1]}
+              </a>
+            </span>
+            <button type="button" className={styles.copy} onClick={copyEmail} aria-label="Copy email address">
+              {copy === 'done' ? <Check size={20} /> : <Copy size={20} />}
+            </button>
+          </li>
+          {ROWS.map(({ label, value, href, Icon, pose: rowPose }) => (
+            <li key={label} {...reacts(rowPose)}>
+              <a className={`panel ${styles.row} ${styles.link}`} href={href} target="_blank" rel="noreferrer">
+                <span className={styles.icon}>
+                  <Icon size={22} />
+                </span>
+                <span className={styles.text}>
+                  <strong>{label}</strong>
+                  <span>{value}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className={styles.where}>
+          <MapPin size={20} aria-hidden="true" /> {contact.location}
+        </p>
+        <p className={styles.status} role="status">
+          {copy === 'done' && 'Email copied.'}
+          {copy === 'manual' && 'Email selected. Press Ctrl+C or Cmd+C to copy it.'}
+        </p>
+      </section>
 
-          <div className={styles.socials}>
-            <a href="https://github.com/Infinite-cpu-ai" target="_blank" rel="noreferrer" className={styles.socialLink}>
-              <Github size={24} />
-              <span>GitHub</span>
-            </a>
-            <a href="https://www.linkedin.com/in/hanzelius-3b4924394/" target="_blank" rel="noreferrer" className={styles.socialLink}>
-              <Linkedin size={24} />
-              <span>LinkedIn</span>
-            </a>
-          </div>
-        </motion.div>
-
-        <motion.form 
-          className={styles.form}
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.4 }}
-          onSubmit={(e) => e.preventDefault()}
-        >
-          <div className={styles.formGroup}>
-            <label htmlFor="name">Name</label>
-            <input type="text" id="name" placeholder="John Doe" required />
-          </div>
-          <div className={styles.formGroup}>
-            <label htmlFor="email">Email</label>
-            <input type="email" id="email" placeholder="john@example.com" required />
-          </div>
-          <div className={styles.formGroup}>
-            <label htmlFor="message">Message</label>
-            <textarea id="message" rows="5" placeholder="How can I help you?" required></textarea>
-          </div>
-          <button type="submit" className="button">Send Message</button>
-        </motion.form>
+      <div className={styles.stage}>
+        <div className={styles.buddy}>
+          <Mascot pose={copy === 'done' ? 'cheer' : pose} interactive />
+        </div>
+        <PixelArt art={floe} className={styles.floe} />
       </div>
-    </PageWrapper>
+    </div>
   );
 };
 

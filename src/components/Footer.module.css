@@ -1,99 +1,135 @@
 .footer {
-  background-color: var(--bg-secondary);
-  border-top: 1px solid var(--border-color);
-  padding: 4rem 0 2rem;
-  margin-top: 4rem;
+  background: var(--navy);
+  color: var(--white);
 }
 
-.container {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
+.sea {
+  position: relative;
+  height: 150px;
+  overflow: hidden;
+  background: var(--mist);
 }
 
-.brand {
-  max-width: 300px;
-}
-
-.logoGroup {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-}
-
-.footerLogo {
+.wave {
+  position: absolute;
+  left: -96px;
+  right: -96px;
   height: 40px;
-  width: auto;
-  object-fit: contain;
-  border: 1px solid white;
+  background-repeat: repeat-x;
+  animation: roll 3.6s steps(12) infinite;
 }
 
-.logoText {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  letter-spacing: 0.5px;
+.back {
+  bottom: 56px;
 }
 
-.content {
+.back::after,
+.middle::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 90px;
+}
+
+.back::after {
+  background: #8590d3;
+}
+
+.middle {
+  bottom: 30px;
+  animation-duration: 2.8s;
+  animation-direction: reverse;
+}
+
+.middle::after {
+  background: #4c55a8;
+}
+
+.front {
+  bottom: 0;
+  animation-duration: 2.2s;
+}
+
+@keyframes roll {
+  to {
+    transform: translateX(96px);
+  }
+}
+
+.swimmer {
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  width: 130px;
+  animation: cross 26s linear infinite;
+}
+
+@keyframes cross {
+  from {
+    transform: translateX(-160px);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+.deep {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  margin-bottom: 3rem;
-  flex-wrap: wrap;
-  gap: 2rem;
-}
-
-.brand h3 {
-  font-size: 1.5rem;
-  margin-bottom: 0.5rem;
-  letter-spacing: -0.5px;
-}
-
-.brand p {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-}
-
-.socials {
-  display: flex;
   gap: 1rem;
-}
-
-.socials a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: var(--bg-surface);
-  color: var(--text-secondary);
-  transition: all var(--transition-fast);
-}
-
-.socials a:hover {
-  background-color: var(--accent-color);
-  color: white;
-  transform: translateY(-2px);
-}
-
-.bottom {
-  border-top: 1px solid var(--border-color);
-  padding-top: 2rem;
+  padding: 1.5rem 1.25rem 2.5rem;
   text-align: center;
+  background: var(--navy);
 }
 
-.bottom p {
-  color: var(--text-muted);
+.wordmark {
+  width: min(320px, 70vw);
+}
+
+.who {
+  font-weight: 700;
+  color: var(--sky-light);
+}
+
+.links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.links a {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--navy);
+  background: var(--white);
+  box-shadow:
+    0 -4px 0 var(--peri),
+    0 4px 0 var(--peri),
+    -4px 0 0 var(--peri),
+    4px 0 0 var(--peri);
+  transition: transform 0.16s var(--ease);
+}
+
+.links a:hover {
+  background: var(--gold);
+  transform: translateY(-4px);
+}
+
+.links a:focus-visible {
+  outline-color: var(--gold);
+}
+
+.copy {
   font-size: 0.85rem;
+  color: var(--sky-light);
 }
 
-@media (max-width: 768px) {
-  .content {
-    flex-direction: column;
-    text-align: center;
+@media (prefers-reduced-motion: reduce) {
+  .swimmer {
+    left: 8%;
   }
 }

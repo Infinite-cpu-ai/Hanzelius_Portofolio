@@ -1,97 +1,100 @@
-.achievements {
-  padding: 4rem 0;
+.buddy {
+  width: min(260px, 66vw);
 }
 
-.header {
-  margin-bottom: 4rem;
-  text-align: center;
-}
-
-.header h1 {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-}
-
-.header p {
-  color: var(--text-secondary);
-  font-size: 1.1rem;
-}
-
-.content {
+.shelf {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 4rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 2.5rem;
 }
 
-@media (min-width: 1024px) {
-  .content {
-    grid-template-columns: 1fr 1fr;
+/* Trophies stand on one continuous wooden plank. */
+.stand {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 176px;
+  border-bottom: 16px solid #b9855a;
+  box-shadow:
+    0 4px 0 var(--navy),
+    inset 0 -4px 0 var(--navy);
+}
+
+.gold,
+.silver {
+  margin-bottom: 4px;
+  transform-origin: bottom;
+}
+
+.gold {
+  width: 138px;
+}
+
+.silver {
+  width: 112px;
+}
+
+.shelf li:hover svg {
+  animation: wobble 0.5s steps(5);
+}
+
+@keyframes wobble {
+  25% {
+    transform: rotate(-9deg);
+  }
+  75% {
+    transform: rotate(8deg);
   }
 }
 
-.section h2 {
-  font-size: 2rem;
-  margin-bottom: 2rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--border-color);
+.plaque {
+  padding: 1.5rem 1rem 0;
+  text-align: center;
 }
 
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  padding: 1.5rem;
-  border-radius: var(--border-radius);
-  transition: transform var(--transition-fast), border-color var(--transition-fast);
-}
-
-.card:hover {
-  transform: translateY(-2px);
-  border-color: var(--text-secondary);
-}
-
-.cardHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 0.5rem;
-  gap: 1rem;
-}
-
-.cardHeader h3 {
-  font-size: 1.25rem;
-  line-height: 1.4;
+.plaque p {
+  margin-inline: auto;
 }
 
 .date {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  white-space: nowrap;
+  margin: 0.4rem 0;
+  font-weight: 800;
+  color: var(--navy-soft);
 }
 
-.card p {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  line-height: 1.5;
+.orgs {
+  margin-top: 5rem;
+}
+
+.org {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 1.25rem 2.5rem;
+  margin-bottom: 2rem;
+  padding: 1.75rem;
 }
 
 .role {
-  color: var(--accent-color);
-  margin-bottom: 1rem;
-  font-size: 1rem;
+  margin-top: 0.5rem;
+  font-weight: 800;
 }
 
-.card ul {
-  padding-left: 1.25rem;
-  color: var(--text-secondary);
-  font-size: 0.95rem;
+.org ul {
+  padding-left: 1.1rem;
+  list-style: square;
 }
 
-.card li {
-  margin-bottom: 0.5rem;
+.org li::marker {
+  color: var(--peri);
+}
+
+.org li + li {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 760px) {
+  .shelf,
+  .org {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

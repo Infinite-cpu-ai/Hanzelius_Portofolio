@@ -1,23 +1,52 @@
-import { NavLink } from 'react-router-dom';
+import { useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
+import PixelArt from '../brand/PixelArt';
+import { avatar } from '../brand/art';
 import styles from './Navbar.module.css';
 
+const PAGES = [
+  ['/', 'Home'],
+  ['/about', 'About'],
+  ['/projects', 'Projects'],
+  ['/achievements', 'Achievements'],
+  ['/contact', 'Contact'],
+];
+
 const Navbar = () => {
+  const { pathname } = useLocation();
+  // Remember which page the menu was opened on, so navigating closes it.
+  const [openOn, setOpenOn] = useState(null);
+  const open = openOn === pathname;
+
   return (
-    <nav className={styles.navbar}>
-      <div className={styles.container}>
+    <header className={styles.navbar}>
+      <nav className={`panel ${styles.bar}`} aria-label="Main">
         <NavLink to="/" className={styles.logo}>
-          <img src="/assets/Logo.png" alt="Hanzelius Logo" className={styles.logoImage} />
-          <span className={styles.logoText}>Hanzelius</span>
+          <PixelArt art={avatar} className={styles.avatar} />
+          <span>Hanzelius</span>
         </NavLink>
-        <div className={styles.links}>
-          <NavLink to="/" className={({ isActive }) => isActive ? styles.active : ''}>Home</NavLink>
-          <NavLink to="/about" className={({ isActive }) => isActive ? styles.active : ''}>About</NavLink>
-          <NavLink to="/projects" className={({ isActive }) => isActive ? styles.active : ''}>Projects</NavLink>
-          <NavLink to="/achievements" className={({ isActive }) => isActive ? styles.active : ''}>Achievements</NavLink>
-          <NavLink to="/contact" className={({ isActive }) => isActive ? styles.active : ''}>Contact</NavLink>
-        </div>
-      </div>
-    </nav>
+        <button
+          type="button"
+          className={styles.toggle}
+          aria-expanded={open}
+          aria-controls="site-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpenOn(open ? null : pathname)}
+        >
+          {open ? <X size={24} /> : <Menu size={24} />}
+        </button>
+        <ul id="site-menu" className={`${styles.links} ${open ? styles.open : ''}`}>
+          {PAGES.map(([to, label]) => (
+            <li key={to}>
+              <NavLink to={to} end={to === '/'} onClick={() => setOpenOn(null)}>
+                {label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
   );
 };
 

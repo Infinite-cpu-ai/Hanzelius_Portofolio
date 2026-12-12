@@ -1,127 +1,86 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { projectsData } from './Projects';
-import PageWrapper from '../components/PageWrapper';
+import PixelArt from '../brand/PixelArt';
+import { helmet, pad } from '../brand/art';
+import { island } from '../brand/scenery';
+import { goldCup } from '../brand/sprites';
+import { profile, projects } from '../data/content';
+import Mascot from '../components/Mascot';
 import styles from './Home.module.css';
 
-const TypewriterText = ({ text }) => {
-  const [displayedText, setDisplayedText] = useState('');
-  
-  useEffect(() => {
-    let i = 0;
-    const intervalId = setInterval(() => {
-      setDisplayedText(text.substring(0, i + 1));
-      i++;
-      if (i === text.length) {
-        clearInterval(intervalId);
-      }
-    }, 150);
-    return () => clearInterval(intervalId);
-  }, [text]);
+const ground = island(78, 30, 5);
+const strip = island(200, 22, 11);
 
-  return <span>{displayedText}</span>;
-};
+const STATS = [
+  [pad, `${projects.length - 1}+`, 'Major Projects'],
+  [helmet, 'Full-Stack', 'Web & Mobile'],
+  [goldCup, 'National', 'Award Winner'],
+];
 
 const Home = () => {
-  const [isFlipped, setIsFlipped] = useState(false);
+  const [flipped, setFlipped] = useState(false);
 
   return (
-    <PageWrapper className={styles.home}>
-      <div className={styles.hero}>
-        <motion.div 
-          className={styles.badge}
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.2, duration: 0.5 }}
-        >
-          Informatics Student
-        </motion.div>
-        <div className={styles.heroContent}>
-          <div style={{ perspective: 1000 }}>
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-            >
-              <motion.div
-                className={styles.profileImageContainer}
-                animate={{ rotateY: isFlipped ? 180 : 0 }}
-                transition={{ duration: 0.6, type: 'spring', stiffness: 260, damping: 20 }}
-                onClick={() => setIsFlipped(!isFlipped)}
-                style={{ cursor: 'pointer', transformStyle: 'preserve-3d', position: 'relative' }}
-              >
-                <img 
-                  src="/assets/profile/Profile Hanzelius.png" 
-                  alt="Hanzelius" 
-                  className={styles.profileImage} 
-                  style={{ position: 'absolute', top: 0, left: 0, backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
-                />
-                <img 
-                  src="/assets/profile/Profile Hanzelius Flipped.png" 
-                  alt="Hanzelius Flipped" 
-                  className={styles.profileImage} 
-                  style={{ position: 'absolute', top: 0, left: 0, backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
-                />
-              </motion.div>
-            </motion.div>
-          </div>
-          
-          <div className={styles.heroText}>
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
-            >
-              Hi, I'm <span className={styles.highlight}><TypewriterText text="Hanzelius" /></span><br />
-              An Enthusiastic Full-Stack Developer.
-            </motion.h1>
-            
-            <motion.p
-              className={styles.subtitle}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.6 }}
-            >
-              I build premium digital experiences for Web & iOS.
-            </motion.p>
+    <div className={styles.home}>
+      <section className={styles.hero}>
+        <div className={styles.text}>
+          <h1 aria-label={`Hi, I'm ${profile.name}`}>
+            <span aria-hidden="true">Hi, I'm</span>
+            <span aria-hidden="true" className={styles.name}>
+              {Array.from(profile.name, (letter, i) => (
+                <span key={i} style={{ '--i': i }}>
+                  {letter}
+                </span>
+              ))}
+            </span>
+          </h1>
+          <p className={styles.role}>{profile.role}</p>
+          <p className="lead">{profile.tagline}</p>
+          <div className={styles.actions}>
+            <Link to="/projects" className="button">
+              View My Work
+            </Link>
+            <Link to="/contact" className="button light">
+              Get in Touch
+            </Link>
           </div>
         </div>
-        <motion.div 
-          className={styles.actions}
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.6 }}
-        >
-          <Link to="/projects" className="button">
-            View My Work
-          </Link>
-          <Link to="/contact" className="button outline">
-            Get in Touch
-          </Link>
-        </motion.div>
-      </div>
-      
-      <motion.div 
-        className={styles.highlights}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.8, duration: 1 }}
-      >
-        <div className={styles.stat}>
-          <h3>{projectsData.length - 1}+</h3>
-          <p>Major Projects</p>
+
+        <div className={styles.stage}>
+          <button
+            type="button"
+            className={`panel ${styles.photo} ${flipped ? styles.flipped : ''}`}
+            onClick={() => setFlipped((value) => !value)}
+            aria-pressed={flipped}
+            aria-label="Flip the profile photo"
+            data-lock
+          >
+            <span className={styles.card}>
+              <img src="/assets/profile/Profile Hanzelius.png" alt="Hanzelius" />
+              <img src="/assets/profile/Profile Hanzelius Flipped.png" alt="" aria-hidden="true" />
+            </span>
+            <span className={styles.plate}>{profile.badge}</span>
+          </button>
+          <PixelArt art={ground} className={styles.ground} />
+          <div className={styles.buddy}>
+            <Mascot pose="idle" interactive />
+          </div>
         </div>
-        <div className={styles.stat}>
-          <h3>Full-Stack</h3>
-          <p>Web & Mobile</p>
-        </div>
-        <div className={styles.stat}>
-          <h3>National</h3>
-          <p>Award Winner</p>
-        </div>
-      </motion.div>
-    </PageWrapper>
+      </section>
+
+      <section className={styles.inventory} aria-label="At a glance">
+        <ul>
+          {STATS.map(([art, value, label]) => (
+            <li key={label} className="panel">
+              <PixelArt art={art} className={styles.icon} />
+              <strong>{value}</strong>
+              <span>{label}</span>
+            </li>
+          ))}
+        </ul>
+        <PixelArt art={strip} className={styles.strip} preserveAspectRatio="none" />
+      </section>
+    </div>
   );
 };
 

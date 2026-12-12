@@ -1,106 +1,67 @@
-import { motion } from 'framer-motion';
-import PageWrapper from '../components/PageWrapper';
+import PixelArt from '../brand/PixelArt';
+import { goldCup, silverCup } from '../brand/sprites';
+import { awards, organisations } from '../data/content';
+import Mascot from '../components/Mascot';
+import Reveal from '../components/Reveal';
 import styles from './Achievements.module.css';
 
-const Achievements = () => {
-  const awards = [
-    {
-      title: "1st Place - Best Social Media, PKM-PM",
-      description: "Program Kreativitas Mahasiswa. National competition hosted externally, participated across all Indonesian universities.",
-      date: "2025"
-    },
-    {
-      title: "2nd Place - Management Days 10 Business Plan Competition",
-      description: "Theme: Strengthening Entrepreneurship through AI Implementation | National level",
-      date: "2026"
-    },
-    {
-      title: "2nd Place - Morafest Business Plan Competition",
-      description: "Theme: \"Empowering Minds, Advancing Ideas, Transforming the Future\" | National level",
-      date: "2026"
-    }
-  ];
-
-  const orgs = [
-    {
-      title: "Student Union of Informatics (SU IMT)",
-      role: "Secretary General (Sekretaris Jenderal)",
-      date: "June 2026 - Present",
-      points: [
-        "Oversaw administrative systems, correspondence, documentation, and meeting records for the department's student union.",
-        "Coordinated between divisions to ensure timely completion of proposals and activity reports."
-      ]
-    },
-    {
-      title: "Universitas Ciputra Debate Society (UCDS)",
-      role: "Head of Department - Treasurer",
-      date: "September 2025 - June 2026",
-      points: [
-        "Managed the organization's financial records, budget planning, and fund disbursement for all UCDS activities.",
-        "Coordinated with the executive board to ensure transparent and efficient financial operations."
-      ]
-    }
-  ];
-
-  return (
-    <PageWrapper className={styles.achievements}>
-      <motion.div 
-        className={styles.header}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-      >
-        <h1>Achievements & Experience</h1>
-        <p>Awards, competitions, and organizational leadership roles.</p>
-      </motion.div>
-
-      <div className={styles.content}>
-        <motion.section 
-          className={styles.section}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <h2>Awards & Achievements</h2>
-          <div className={styles.list}>
-            {awards.map((award, idx) => (
-              <div key={idx} className={styles.card}>
-                <div className={styles.cardHeader}>
-                  <h3>{award.title}</h3>
-                  <span className={styles.date}>{award.date}</span>
-                </div>
-                <p>{award.description}</p>
-              </div>
-            ))}
-          </div>
-        </motion.section>
-
-        <motion.section 
-          className={styles.section}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <h2>Organizational Experience</h2>
-          <div className={styles.list}>
-            {orgs.map((org, idx) => (
-              <div key={idx} className={styles.card}>
-                <div className={styles.cardHeader}>
-                  <h3>{org.title}</h3>
-                  <span className={styles.date}>{org.date}</span>
-                </div>
-                <h4 className={styles.role}>{org.role}</h4>
-                <ul>
-                  {org.points.map((point, i) => (
-                    <li key={i}>{point}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </motion.section>
+const Achievements = () => (
+  <>
+    <header className="pageHead">
+      <div>
+        <h1>Achievements &amp; Experience</h1>
+        <p className="lead">Awards, competitions, and organizational leadership roles.</p>
       </div>
-    </PageWrapper>
-  );
-};
+      <div className={styles.buddy}>
+        <Mascot pose="cheer" interactive />
+      </div>
+    </header>
+
+    <section aria-labelledby="awards">
+      <h2 id="awards" className="ribbon">
+        Awards &amp; Achievements
+      </h2>
+      <ul className={styles.shelf}>
+        {awards.map((award, i) => (
+          <li key={award.title}>
+            <div className={styles.stand}>
+              <PixelArt
+                art={award.place === 1 ? goldCup : silverCup}
+                className={award.place === 1 ? styles.gold : styles.silver}
+              />
+            </div>
+            <Reveal delay={i * 0.08} className={styles.plaque}>
+              <h3>{award.title}</h3>
+              <p className={styles.date}>{award.date}</p>
+              <p>{award.description}</p>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="organisations" className={styles.orgs}>
+      <h2 id="organisations" className="ribbon">
+        Organizational Experience
+      </h2>
+      {organisations.map((org) => (
+        <Reveal key={org.title}>
+          <article className={`panel ${styles.org}`}>
+            <div>
+              <h3>{org.title}</h3>
+              <p className={styles.role}>{org.role}</p>
+              <p className={styles.date}>{org.date}</p>
+            </div>
+            <ul>
+              {org.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </article>
+        </Reveal>
+      ))}
+    </section>
+  </>
+);
 
 export default Achievements;
