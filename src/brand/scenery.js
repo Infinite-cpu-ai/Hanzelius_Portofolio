@@ -71,10 +71,19 @@ export function meadow() {
   );
 }
 
-/** One seamless, smooth wave as an SVG data URL, for CSS backgrounds. */
+/** One seamless pixel wave as an SVG data URL: a gentle swell snapped to 4px cells. */
 export function waveTile(fill, foam, width) {
-  const w = width;
-  const curve = `M0 16C${w * 0.18} 16 ${w * 0.32} 4 ${w * 0.5} 4S${w * 0.82} 16 ${w} 16`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="40"><path fill="${fill}" d="${curve}V40H0z"/><path fill="none" stroke="${foam}" stroke-width="2.5" d="${curve}"/></svg>`;
+  const cell = 4;
+  const cols = width / cell;
+  const top = (x) => cell * (1 + Math.round(1.5 * (1 + Math.cos((2 * Math.PI * x) / cols))));
+  const dash = (x, y, w) => `M${x} ${y}h${w}v${cell}h-${w}z`;
+  const columns = Array.from({ length: cols }, (_, x) => x);
+  const body = `M0 40${columns.map((x) => `V${top(x)}h${cell}`).join('')}V40z`;
+  // foam on the surface, plus two short glints under it
+  const light =
+    columns.map((x) => dash(x * cell, top(x), cell)).join('') +
+    dash(cell * Math.round(cols * 0.18), 28, cell * 4) +
+    dash(cell * Math.round(cols * 0.62), 24, cell * 2);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="40" shape-rendering="crispEdges"><path fill="${fill}" d="${body}"/><path fill="${foam}" d="${light}"/></svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }

@@ -1,0 +1,56 @@
+.float {
+  position: relative;
+  z-index: 2;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.bob {
+  position: relative;
+  transform: rotate(var(--tilt));
+  animation: bob var(--time) ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(-5px) rotate(var(--tilt));
+  }
+  to {
+    transform: translateY(5px) rotate(calc(var(--tilt) * -0.4));
+  }
+}
+
+/* two broken pixel lines where it sits in the water */
+.ripple {
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  bottom: -12px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--peri) 0 28%, transparent 28% 44%, var(--peri) 44% 100%);
+  animation: ripple 2.4s steps(3) infinite alternate;
+}
+
+.ripple::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 22%;
+  right: 16%;
+  height: 4px;
+  background: #4c55a8;
+}
+
+@keyframes ripple {
+  to {
+    transform: scaleX(0.72);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bob,
+  .ripple {
+    animation: none;
+  }
+}

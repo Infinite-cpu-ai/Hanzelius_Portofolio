@@ -1,5 +1,13 @@
 .footer {
+  position: relative;
+  overflow: clip;
   color: var(--white);
+}
+
+.water {
+  position: absolute;
+  inset: 70px 8px 8px;
+  pointer-events: none;
 }
 
 .sea {
@@ -90,6 +98,11 @@
 
 .wordmark {
   width: min(360px, 34vw);
+}
+
+.wordmark img {
+  display: block;
+  width: 100%;
   height: auto;
 }
 
@@ -114,7 +127,8 @@
 
 .links {
   display: flex;
-  gap: 1.25rem;
+  gap: 1.5rem;
+  padding-block: 0.5rem 1.5rem;
 }
 
 .links a {

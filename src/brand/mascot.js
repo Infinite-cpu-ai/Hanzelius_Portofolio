@@ -75,11 +75,17 @@ export const eyeOpen = only(leftEyeCells);
 export const eyeWink = only(rightEyeCells);
 export const mouthOpen = only(mouthCells);
 
+// The one-cell rim of each flipper cut. The body keeps its light cells there, so no
+// hairline shows between the layers when the seal tilts.
+const isFlipperRim = (x, y) =>
+  (isLeftFlipper(x, y) && (y === 57 || x === 31)) || (isRightFlipper(x, y) && (y === 57 || x === 56 || x === 89));
+
 // The mascot without its moving parts.
 export const body = sprite(
   seal.palette,
   mapCells(seal.rows, (c, x, y) => {
-    if ((x >= 93 && y <= 44) || isHelmet(x, y) || isLeftFlipper(x, y) || isRightFlipper(x, y)) return '.';
+    const cut = isLeftFlipper(x, y) || isRightFlipper(x, y);
+    if ((x >= 93 && y <= 44) || isHelmet(x, y) || (cut && (c === 'a' || !isFlipperRim(x, y)))) return '.';
     const key = `${x},${y}`;
     return leftEyeCells.has(key) || rightEyeCells.has(key) || mouthCells.has(key) ? 'f' : c;
   }),
