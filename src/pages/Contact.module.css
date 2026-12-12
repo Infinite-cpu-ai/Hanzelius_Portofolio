@@ -71,14 +71,6 @@ li.row:hover,
   background: var(--gold);
 }
 
-.where {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
-  font-weight: 800;
-}
-
 .status {
   min-height: 1.6em;
   font-weight: 700;
@@ -89,7 +81,6 @@ li.row:hover,
   position: relative;
   width: min(100%, 520px);
   justify-self: center;
-  padding-bottom: 14%;
 }
 
 .buddy {
@@ -97,11 +88,11 @@ li.row:hover,
   z-index: 1;
 }
 
-.floe {
-  position: absolute;
-  bottom: 0;
-  left: 0;
+.ground {
+  position: relative;
+  display: block;
   width: 100%;
+  margin-top: -9%;
   animation: bob 3.2s steps(5) infinite alternate;
 }
 
@@ -115,4 +106,10 @@ li.row:hover,
   .layout {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* a taller hit area for the address, without moving anything */
+.text a {
+  margin-block: -8px;
+  padding-block: 8px;
 }

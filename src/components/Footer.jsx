@@ -12,10 +12,11 @@ const LINKS = [
   ['LinkedIn', contact.linkedin, Linkedin],
 ];
 
+// widths must match the roll distances in Footer.module.css
 const waves = {
-  back: waveTile('#8590d3', '#dee4fa'),
-  middle: waveTile('#4c55a8', '#8590d3'),
-  front: waveTile('#1c2059', '#4c55a8'),
+  back: waveTile('#8590d3', '#c9d3f7', 320),
+  middle: waveTile('#4c55a8', '#8590d3', 240),
+  front: waveTile('#1c2059', '#4c55a8', 180),
 };
 
 const Footer = () => (
@@ -30,23 +31,26 @@ const Footer = () => (
     </div>
     <div className={styles.deep}>
       <img src="/brand/sealius-logo.png" alt="Sealius" width="660" height="342" className={styles.wordmark} />
-      <p className={styles.who}>Hanzelius · Informatics Student · Full-Stack Developer</p>
-      <ul className={styles.links}>
-        {LINKS.map(([label, href, Icon]) => (
-          <li key={label}>
-            <a
-              href={href}
-              aria-label={label}
-              title={label}
-              target={href.startsWith('http') ? '_blank' : undefined}
-              rel="noreferrer"
-            >
-              <Icon size={22} />
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p className={styles.copy}>&copy; {new Date().getFullYear()} Hanzelius. All rights reserved.</p>
+      <div className={styles.info}>
+        <p className={styles.name}>Hanzelius</p>
+        <p className={styles.who}>Informatics Student · Full-Stack Developer</p>
+        <ul className={styles.links}>
+          {LINKS.map(([label, href, Icon]) => (
+            <li key={label}>
+              <a
+                href={href}
+                aria-label={label}
+                title={label}
+                target={href.startsWith('http') ? '_blank' : undefined}
+                rel="noreferrer"
+              >
+                <Icon size={22} />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className={styles.copy}>&copy; {new Date().getFullYear()} Hanzelius. All rights reserved.</p>
+      </div>
     </div>
   </footer>
 );

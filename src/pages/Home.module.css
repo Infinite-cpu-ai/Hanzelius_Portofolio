@@ -83,7 +83,6 @@
   position: relative;
   width: min(100%, 400px);
   justify-self: center;
-  padding-bottom: 150px;
 }
 
 .photo {
@@ -128,10 +127,10 @@
 }
 
 .ground {
-  position: absolute;
-  bottom: 0;
-  left: -4%;
+  position: relative;
+  display: block;
   width: 108%;
+  margin: -4% 0 0 -4%;
   animation: float 4s steps(6) infinite alternate;
 }
 

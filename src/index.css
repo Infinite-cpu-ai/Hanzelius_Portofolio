@@ -110,18 +110,29 @@ button:not(:disabled) {
   min-height: 100vh;
 }
 
-/* The sky: the pitch deck's blocky pixel clouds, fixed behind every page. */
+/* The sky: the pitch deck's own cloud blocks, drifting slowly behind every page.
+   The strip is 32:9 and mirrored, so it keeps square blocks and loops without a seam. */
 body::before {
   content: '';
   position: fixed;
   z-index: -1;
-  inset: 0;
-  background: url('/brand/sky-wide.svg') center / cover no-repeat;
+  top: 0;
+  left: 0;
+  width: calc(100% + 355.6lvh);
+  height: 100lvh;
+  background: url('/brand/sky.svg') 0 0 / auto 100% repeat-x;
+  animation: skyDrift 180s linear infinite;
 }
 
-@media (orientation: portrait) {
+@keyframes skyDrift {
+  to {
+    transform: translateX(-355.6lvh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   body::before {
-    background-image: url('/brand/sky-tall.svg');
+    animation: none;
   }
 }
 
@@ -240,13 +251,6 @@ main {
 
 .pageHead > div:first-child {
   flex: 1 1 380px;
-}
-
-/* room for the islands to close the page without sitting behind the last cards */
-@media (max-width: 1179px) {
-  main {
-    padding-bottom: 13rem;
-  }
 }
 
 @media (max-width: 640px) {

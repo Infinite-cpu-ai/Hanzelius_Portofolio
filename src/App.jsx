@@ -4,7 +4,7 @@ import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import PointerFX from './components/PointerFX';
-import { CloudWipe, Islands, Sky } from './components/Sky';
+import { CloudWipe, Sky } from './components/Sky';
 import Home from './pages/Home';
 import About from './pages/About';
 import Projects from './pages/Projects';
@@ -23,7 +23,6 @@ const Pages = () => {
       <CloudWipe key={pathname} />
       <main style={{ position: 'relative' }}>
         <Sky />
-        <Islands />
         <div key={pathname} style={{ position: 'relative' }}>
           <Routes>
             <Route path="/" element={<Home />} />

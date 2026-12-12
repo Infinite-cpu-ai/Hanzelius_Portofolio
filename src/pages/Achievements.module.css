@@ -11,13 +11,29 @@
 /* Trophies stand on one continuous wooden plank. */
 .stand {
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  height: 176px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 40px;
   border-bottom: 16px solid #b9855a;
   box-shadow:
     0 4px 0 var(--navy),
     inset 0 -4px 0 var(--navy);
+}
+
+/* same height for every trophy so the frames hang level; it overlaps the frame's bottom mat */
+.cup {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 112px;
+  margin-top: -36px;
+  pointer-events: none;
+}
+
+.cup svg {
+  pointer-events: auto;
 }
 
 .gold,
@@ -34,7 +50,8 @@
   width: 112px;
 }
 
-.shelf li:hover svg {
+.shelf li:hover .gold,
+.shelf li:hover .silver {
   animation: wobble 0.5s steps(5);
 }
 

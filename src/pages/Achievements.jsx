@@ -1,6 +1,7 @@
 import PixelArt from '../brand/PixelArt';
 import { goldCup, silverCup } from '../brand/sprites';
 import { awards, organisations } from '../data/content';
+import Certificate from '../components/Certificate';
 import Mascot from '../components/Mascot';
 import Reveal from '../components/Reveal';
 import styles from './Achievements.module.css';
@@ -25,10 +26,13 @@ const Achievements = () => (
         {awards.map((award, i) => (
           <li key={award.title}>
             <div className={styles.stand}>
-              <PixelArt
-                art={award.place === 1 ? goldCup : silverCup}
-                className={award.place === 1 ? styles.gold : styles.silver}
-              />
+              <Certificate title={award.title} image={award.certificate} place={award.place} />
+              <div className={styles.cup}>
+                <PixelArt
+                  art={award.place === 1 ? goldCup : silverCup}
+                  className={award.place === 1 ? styles.gold : styles.silver}
+                />
+              </div>
             </div>
             <Reveal delay={i * 0.08} className={styles.plaque}>
               <h3>{award.title}</h3>

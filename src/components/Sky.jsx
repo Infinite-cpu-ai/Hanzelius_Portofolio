@@ -29,14 +29,6 @@ export const Sky = () => (
   </div>
 );
 
-/** The floating islands from the deck, sitting in the lower corners. */
-export const Islands = () => (
-  <div className={styles.islands} aria-hidden="true">
-    <img className={styles.islandLeft} src="/brand/island-left.png" alt="" width="262" height="330" />
-    <img className={styles.islandRight} src="/brand/island-right.png" alt="" width="580" height="630" />
-  </div>
-);
-
 /** A bank of cloud that sweeps off the screen whenever it mounts (once per page change). */
 export const CloudWipe = () => (
   <div className={styles.wipe} aria-hidden="true">

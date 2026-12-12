@@ -48,29 +48,33 @@ export function island(w = 64, h = 26, seed = 3) {
   );
 }
 
-export function iceFloe(w = 90, h = 20) {
-  const depth = (x) => Math.round(h * 0.55 + h * 0.42 * Math.sin((Math.PI * (x + 0.5)) / w) * (0.7 + 0.3 * noise(Math.floor(x / 6))));
+/** The cover slide's ground: big blocks of grass, gold and dirt inside a teal edge. */
+export function meadow() {
+  // a teal  b gold  c light green  d dark green  e dirt  f shade
+  const rows = [
+    '.accccbbbbbbbbbbbbbbbbbbbbccccca.',
+    'acccccbbbbbbbbbbbbbbbbbbbbbccccca',
+    'accccccbbbcbbbbbcbbbbbcbbbcccccca',
+    'addccacddcacddccacddccacdccaddcca',
+    '.afffffaaaafffffffaaafffffffaaaa.',
+    '.afeeefffeeeeefffffeeeeefffeeefa.',
+    '..afeeefeeeeeeffeeeeefeeefeeefa..',
+    '....affffeeeeeeeeeeeeefffffffa...',
+    '......aafeeeeeeeeeeffeeeeefaa....',
+    '.........aaaffeeeeeeeefaaaa......',
+    '............aaaaaaaaaaa..........',
+  ];
+  const width = Math.max(...rows.map((row) => row.length));
   return sprite(
-    [INK, '#fefefe', '#dee4fa', '#94abf4'],
-    grid(w, h, (x, y) => {
-      const d = depth(x);
-      if (y > d) return null;
-      if (y === 0 || y === d || x === 0 || x === w - 1) return 'a';
-      if (y < h * 0.3) return 'b';
-      return noise(x + y * 5) > 0.85 || y > d - 3 ? 'd' : 'c';
-    }),
+    ['#3f6478', '#f3bf4e', '#a0b948', '#689562', '#9d614e', '#775457'],
+    rows.map((row) => row.padEnd(width, '.')),
   );
 }
 
-/** One seamless wave tile as an SVG data URL, for CSS backgrounds. */
-export function waveTile(fill, crest) {
-  const steps = [4, 3, 2, 1, 0, 0, 1, 2, 3, 4, 5, 5];
-  const rects = steps
-    .map((top, i) => {
-      const x = i * 8;
-      return `<rect x="${x}" y="${top * 4}" width="8" height="4" fill="${crest}"/><rect x="${x}" y="${top * 4 + 4}" width="8" height="${40 - top * 4}" fill="${fill}"/>`;
-    })
-    .join('');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="40" shape-rendering="crispEdges">${rects}</svg>`;
+/** One seamless, smooth wave as an SVG data URL, for CSS backgrounds. */
+export function waveTile(fill, foam, width) {
+  const w = width;
+  const curve = `M0 16C${w * 0.18} 16 ${w * 0.32} 4 ${w * 0.5} 4S${w * 0.82} 16 ${w} 16`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="40"><path fill="${fill}" d="${curve}V40H0z"/><path fill="none" stroke="${foam}" stroke-width="2.5" d="${curve}"/></svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }

@@ -11,7 +11,6 @@ export const contact = {
   email: 'kwanhanzelius@gmail.com',
   phone: '+62 853 3634 8531',
   whatsapp: 'https://wa.me/6285336348531',
-  location: 'Surabaya, Jawa Timur',
   github: 'https://github.com/Infinite-cpu-ai',
   linkedin: 'https://www.linkedin.com/in/hanzelius-3b4924394/',
 };
@@ -41,6 +40,8 @@ export const education = [
   },
 ];
 
+// To show a real certificate, put the picture in public/certificates/ and set
+// certificate to its path, e.g. '/certificates/pkm-pm.jpg'.
 export const awards = [
   {
     place: 1,
@@ -48,18 +49,21 @@ export const awards = [
     description:
       'Program Kreativitas Mahasiswa. National competition hosted externally, participated across all Indonesian universities.',
     date: '2025',
+    certificate: null,
   },
   {
     place: 2,
     title: '2nd Place - Management Days 10 Business Plan Competition',
     description: 'Theme: Strengthening Entrepreneurship through AI Implementation | National level',
     date: '2026',
+    certificate: null,
   },
   {
     place: 2,
     title: '2nd Place - Morafest Business Plan Competition',
     description: 'Theme: "Empowering Minds, Advancing Ideas, Transforming the Future" | National level',
     date: '2026',
+    certificate: null,
   },
 ];
 

@@ -1,5 +1,4 @@
 .footer {
-  background: var(--navy);
   color: var(--white);
 }
 
@@ -7,20 +6,21 @@
   position: relative;
   height: 150px;
   overflow: hidden;
-  background: var(--mist);
 }
 
 .wave {
   position: absolute;
-  left: -96px;
-  right: -96px;
+  right: 0;
   height: 40px;
   background-repeat: repeat-x;
-  animation: roll 3.6s steps(12) infinite;
+  animation: roll linear infinite;
 }
 
 .back {
   bottom: 56px;
+  left: -320px;
+  animation-duration: 11s;
+  --wave: 320px;
 }
 
 .back::after,
@@ -39,8 +39,10 @@
 
 .middle {
   bottom: 30px;
-  animation-duration: 2.8s;
+  left: -240px;
+  animation-duration: 7s;
   animation-direction: reverse;
+  --wave: 240px;
 }
 
 .middle::after {
@@ -49,18 +51,20 @@
 
 .front {
   bottom: 0;
-  animation-duration: 2.2s;
+  left: -180px;
+  animation-duration: 4.5s;
+  --wave: 180px;
 }
 
 @keyframes roll {
   to {
-    transform: translateX(96px);
+    transform: translateX(var(--wave));
   }
 }
 
 .swimmer {
   position: absolute;
-  bottom: 14px;
+  bottom: 22px;
   left: 0;
   width: 130px;
   animation: cross 26s linear infinite;
@@ -76,17 +80,31 @@
 }
 
 .deep {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 1rem;
-  padding: 1.5rem 1.25rem 2.5rem;
-  text-align: center;
+  gap: 2rem 4rem;
+  padding: 1.5rem max(1.25rem, (100% - 1120px) / 2) 2.5rem;
   background: var(--navy);
 }
 
 .wordmark {
-  width: min(290px, 70vw);
+  width: min(360px, 34vw);
+  height: auto;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1rem;
+  text-align: right;
+}
+
+.name {
+  font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+  font-weight: 900;
+  line-height: 1.1;
 }
 
 .who {
@@ -126,6 +144,22 @@
 .copy {
   font-size: 0.85rem;
   color: var(--sky-light);
+}
+
+@media (max-width: 700px) {
+  .deep {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .wordmark {
+    width: min(280px, 70vw);
+  }
+
+  .info {
+    align-items: center;
+    text-align: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

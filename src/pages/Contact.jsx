@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Copy, Mail, MapPin, Phone } from 'lucide-react';
+import { Check, Copy, Mail, Phone } from 'lucide-react';
 import { FaGithub as Github, FaLinkedin as Linkedin } from 'react-icons/fa';
 import PixelArt from '../brand/PixelArt';
-import { iceFloe } from '../brand/scenery';
+import { meadow } from '../brand/scenery';
 import { contact } from '../data/content';
 import Mascot from '../components/Mascot';
 import styles from './Contact.module.css';
 
-const floe = iceFloe(96, 20);
+const ground = meadow();
 
 // pose = what Sealius does while this row is pointed at or focused
 const ROWS = [
@@ -82,9 +82,6 @@ const Contact = () => {
             </li>
           ))}
         </ul>
-        <p className={styles.where}>
-          <MapPin size={20} aria-hidden="true" /> {contact.location}
-        </p>
         <p className={styles.status} role="status">
           {copy === 'done' && 'Email copied.'}
           {copy === 'manual' && 'Email selected. Press Ctrl+C or Cmd+C to copy it.'}
@@ -95,7 +92,7 @@ const Contact = () => {
         <div className={styles.buddy}>
           <Mascot pose={copy === 'done' ? 'cheer' : pose} interactive />
         </div>
-        <PixelArt art={floe} className={styles.floe} />
+        <PixelArt art={ground} className={styles.ground} />
       </div>
     </div>
   );
