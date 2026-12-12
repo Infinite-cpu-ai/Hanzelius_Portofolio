@@ -1,7 +1,5 @@
 import { Mail, Phone } from 'lucide-react';
 import { FaGithub as Github, FaLinkedin as Linkedin } from 'react-icons/fa';
-import PixelArt from '../brand/PixelArt';
-import { wordmark } from '../brand/art';
 import { waveTile } from '../brand/scenery';
 import { contact } from '../data/content';
 import Mascot from './Mascot';
@@ -31,7 +29,7 @@ const Footer = () => (
       <div className={`${styles.wave} ${styles.front}`} style={{ backgroundImage: waves.front }} />
     </div>
     <div className={styles.deep}>
-      <PixelArt art={wordmark} title="Sealius" className={styles.wordmark} />
+      <img src="/brand/sealius-logo.png" alt="Sealius" width="660" height="342" className={styles.wordmark} />
       <p className={styles.who}>Hanzelius · Informatics Student · Full-Stack Developer</p>
       <ul className={styles.links}>
         {LINKS.map(([label, href, Icon]) => (

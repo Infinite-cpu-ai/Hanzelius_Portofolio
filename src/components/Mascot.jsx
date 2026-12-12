@@ -7,17 +7,18 @@ import { useDrowsiness, useFidgets } from './useMascotMood';
 import styles from './Mascot.module.css';
 
 // eyes: [left, right] | mouth | what it holds | what floats around it
+// raise: which paws go up | bare: the helmet leaves the head
 const MOODS = {
   idle: { eyes: ['open', 'wink'], mouth: 'open' },
-  wave: { eyes: ['glad', 'glad'], mouth: 'open' },
-  sleep: { eyes: ['shut', 'shut'], mouth: 'small', fx: 'zzz' },
-  surprised: { eyes: ['open', 'open'], mouth: 'oh', fx: 'bang' },
-  cheer: { eyes: ['glad', 'glad'], mouth: 'open', fx: 'sparks' },
-  proud: { eyes: ['glad', 'glad'], mouth: 'open', fx: 'sparks' },
+  wave: { eyes: ['glad', 'glad'], mouth: 'open', raise: 'left' },
+  sleep: { eyes: ['shut', 'shut'], mouth: 'small', fx: 'zzz', bare: true },
+  surprised: { eyes: ['open', 'open'], mouth: 'oh', fx: 'bang', bare: true },
+  cheer: { eyes: ['glad', 'glad'], mouth: 'open', fx: 'sparks', raise: 'both' },
+  proud: { eyes: ['glad', 'glad'], mouth: 'open', fx: 'sparks', raise: 'left', bare: true },
   mail: { eyes: ['open', 'wink'], mouth: 'open', prop: 'mail' },
   game: { eyes: ['open', 'open'], mouth: 'small', prop: 'game' },
   read: { eyes: ['open', 'open'], mouth: 'small', prop: 'book' },
-  swim: { eyes: ['open', 'wink'], mouth: 'open' },
+  swim: { eyes: ['open', 'wink'], mouth: 'open', paddling: true },
 };
 
 const TRICKS = ['jump', 'roll', 'surprised'];
@@ -77,6 +78,8 @@ const Mascot = ({ pose = 'idle', interactive = false, className = '' }) => {
 
   const look = MOODS[mood] ?? MOODS.idle;
   const eyes = blink && look.eyes.includes('open') ? ['shut', 'shut'] : look.eyes;
+  const leftUp = look.raise === 'left' || look.raise === 'both';
+  const rightUp = look.raise === 'both';
 
   const poke = (event) => {
     const next = TRICKS[trickCount.current % TRICKS.length];
@@ -99,7 +102,7 @@ const Mascot = ({ pose = 'idle', interactive = false, className = '' }) => {
       ref={rootRef}
       className={`${styles.root} ${styles[mood] ?? ''} ${trick ? styles[trick] ?? '' : ''} ${className}`}
       {...(interactive
-        ? { type: 'button', onClick: poke, 'aria-label': 'Sealius the seal. Tap for a trick' }
+        ? { type: 'button', 'data-nolock': true, onClick: poke, 'aria-label': 'Sealius the seal. Tap for a trick' }
         : { 'aria-hidden': true })}
     >
       <svg viewBox="-14 -34 168 128" shapeRendering="crispEdges" aria-hidden="true" focusable="false">
@@ -108,6 +111,9 @@ const Mascot = ({ pose = 'idle', interactive = false, className = '' }) => {
             <PixelLayer art={parts.tail} />
           </g>
           <PixelLayer art={parts.body} />
+          {(leftUp || look.paddling) && <PixelLayer art={parts.bellyLeft} />}
+          {rightUp && <PixelLayer art={parts.bellyRight} />}
+          {look.bare && <PixelLayer art={parts.crown} />}
           <g ref={faceRef}>
             <g className={styles.face}>
               <Eye kind={eyes[0]} side="left" />
@@ -118,12 +124,24 @@ const Mascot = ({ pose = 'idle', interactive = false, className = '' }) => {
           <g className={styles.helmet}>
             <PixelLayer art={parts.helmet} />
           </g>
-          <g className={styles.flipperLeft}>
-            <PixelLayer art={parts.flipperLeft} />
-          </g>
-          <g className={styles.flipperRight}>
-            <PixelLayer art={parts.flipperRight} />
-          </g>
+          {leftUp ? (
+            <g className={styles.pawLeft}>
+              <PixelLayer art={parts.paw} x={8} y={36} />
+            </g>
+          ) : (
+            <g className={styles.flipperLeft}>
+              <PixelLayer art={parts.flipperLeft} />
+            </g>
+          )}
+          {rightUp ? (
+            <g className={styles.pawRight}>
+              <PixelLayer art={parts.paw} x={74} y={38} />
+            </g>
+          ) : (
+            <g className={styles.flipperRight}>
+              <PixelLayer art={parts.flipperRight} />
+            </g>
+          )}
           {look.prop === 'mail' && (
             <g className={styles.prop}>
               <PixelLayer art={envelope} x={23} y={60} scale={1.35} />

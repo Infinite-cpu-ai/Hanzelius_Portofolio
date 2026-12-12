@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import PixelArt from '../brand/PixelArt';
-import { avatar } from '../brand/art';
 import styles from './Navbar.module.css';
 
 const PAGES = [
@@ -22,9 +20,8 @@ const Navbar = () => {
   return (
     <header className={styles.navbar}>
       <nav className={`panel ${styles.bar}`} aria-label="Main">
-        <NavLink to="/" className={styles.logo}>
-          <PixelArt art={avatar} className={styles.avatar} />
-          <span>Hanzelius</span>
+        <NavLink to="/" className={styles.logo} aria-label="Hanzelius, home">
+          <img src="/brand/sealius-logo.png" alt="" width="660" height="342" />
         </NavLink>
         <button
           type="button"

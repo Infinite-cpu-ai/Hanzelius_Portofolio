@@ -120,7 +120,8 @@ const Effects = () => {
     const custom = (event) => burst(event.detail.x, event.detail.y);
 
     const over = (event) => {
-      const control = event.target.closest?.('a, button');
+      // The mascot is clickable too, but a square frame around a round seal looks wrong.
+      const control = event.target.closest?.('a, button:not([data-nolock])');
       const card = event.target.closest?.('[data-lock]');
       // A card's full-size button locks the whole card, not just its title.
       target = control && !control.hasAttribute('data-stretch') ? control : card;

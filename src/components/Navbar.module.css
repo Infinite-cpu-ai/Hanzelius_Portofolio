@@ -16,25 +16,23 @@
 }
 
 .logo {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 1.2rem;
-  font-weight: 900;
-  text-decoration: none;
+  display: block;
+  flex-shrink: 0;
 }
 
-.avatar {
-  width: 52px;
+.logo img {
+  display: block;
+  width: 116px;
+  height: auto;
 }
 
-.logo:hover .avatar {
+.logo:hover img {
   animation: nod 0.5s steps(4);
 }
 
 @keyframes nod {
   50% {
-    transform: translateY(-4px) rotate(-8deg);
+    transform: translateY(-4px) rotate(-3deg);
   }
 }
 
@@ -73,6 +71,10 @@
 @media (max-width: 760px) {
   .toggle {
     display: grid;
+  }
+
+  .logo img {
+    width: 100px;
   }
 
   .bar {

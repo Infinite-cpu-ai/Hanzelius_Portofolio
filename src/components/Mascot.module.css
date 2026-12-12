@@ -54,17 +54,28 @@
   }
 }
 
+/* raised paws pivot where they meet the body */
+.pawLeft {
+  transform-origin: 18px 64px;
+  transform: rotate(-42deg);
+}
+
+.pawRight {
+  transform-origin: 84px 66px;
+  transform: rotate(38deg);
+}
+
 /* wave */
-.wave .flipperLeft {
+.wave .pawLeft {
   animation: waveHello 0.4s steps(3) infinite alternate;
 }
 
 @keyframes waveHello {
   from {
-    transform: translate(-17px, -6px) rotate(70deg);
+    transform: rotate(-62deg);
   }
   to {
-    transform: translate(-17px, -6px) rotate(115deg);
+    transform: rotate(-24deg);
   }
 }
 
@@ -113,20 +124,20 @@
 }
 
 /* cheer and proud */
-.cheer .flipperLeft {
+.cheer .pawLeft {
   animation: waveHello 0.25s steps(2) infinite alternate;
 }
 
-.cheer .flipperRight {
+.cheer .pawRight {
   animation: cheerRight 0.25s steps(2) infinite alternate;
 }
 
 @keyframes cheerRight {
   from {
-    transform: translate(16px, -10px) rotate(-125deg);
+    transform: rotate(56deg);
   }
   to {
-    transform: translate(16px, -10px) rotate(-160deg);
+    transform: rotate(22deg);
   }
 }
 
@@ -136,10 +147,6 @@
 
 .proud .helmet {
   animation: flip 0.9s steps(6) infinite;
-}
-
-.proud .flipperLeft {
-  transform: translate(-17px, -6px) rotate(85deg);
 }
 
 @keyframes flip {

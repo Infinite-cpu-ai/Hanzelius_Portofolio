@@ -110,23 +110,25 @@ button:not(:disabled) {
   min-height: 100vh;
 }
 
-/* The sky: flat bands, the way the pitch deck paints it. */
+/* The sky: the pitch deck's blocky pixel clouds, fixed behind every page. */
+body::before {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: url('/brand/sky-wide.svg') center / cover no-repeat;
+}
+
+@media (orientation: portrait) {
+  body::before {
+    background-image: url('/brand/sky-tall.svg');
+  }
+}
+
 main {
   flex: 1;
   width: 100%;
   padding: 128px max(1.25rem, (100% - 1120px) / 2) 5rem;
-  background: linear-gradient(
-    180deg,
-    var(--sky) 0 150px,
-    #9fb4f5 150px 222px,
-    #aabdf6 222px 294px,
-    #b5c5f7 294px 366px,
-    var(--sky-light) 366px 438px,
-    #ccd6f8 438px 510px,
-    #d9dff9 510px 582px,
-    #e5e8f9 582px 654px,
-    var(--mist) 654px
-  );
 }
 
 /* Pixel box: 4px navy edges with the corner pixel cut out, and a block of shade below. */
@@ -240,9 +242,16 @@ main {
   flex: 1 1 380px;
 }
 
+/* room for the islands to close the page without sitting behind the last cards */
+@media (max-width: 1179px) {
+  main {
+    padding-bottom: 13rem;
+  }
+}
+
 @media (max-width: 640px) {
   main {
-    padding-top: 108px;
+    padding-top: 124px;
   }
 }
 
